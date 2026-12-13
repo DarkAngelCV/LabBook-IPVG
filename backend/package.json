@@ -4,10 +4,18 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
-  },
+  "start": "node src/server.js",
+  "dev": "nodemon src/server.js",
+  "test:registro": "node pruebas/registro.test.js",
+  "test:login": "node pruebas/login.test.js",
+  "test:perfil": "node pruebas/perfil.test.js",
+  "test:equipos": "node pruebas/equipos.test.js",
+  "test:seguridad": "node pruebas/equipos-seguridad.test.js",
+  "test:solicitudes": "node pruebas/solicitudes.test.js",
+  "test:prestamos": "node pruebas/prestamos.test.js",
+  "test:retiro": "node pruebas/retiro-duplicado.test.js",
+  "test:devolucion": "node pruebas/devolucion-duplicada.test.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
