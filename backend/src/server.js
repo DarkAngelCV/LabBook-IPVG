@@ -44,6 +44,10 @@ app.use((req, res) => {
 const PORT = process.env.PORT || 3000;
 
 const iniciarServidor = async () => {
+        if (!process.env.JWT_SECRET) {
+        console.error('Error: falta configurar JWT_SECRET en el archivo .env');
+        process.exit(1);
+    }
     try {
         await probarConexion();
 
