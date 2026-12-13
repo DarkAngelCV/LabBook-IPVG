@@ -60,10 +60,13 @@ LabBook-IPVG/
 
 ## Requisitos previos
 
-- Node.js.
-- npm.
+## Requisitos previos
+
+- Node.js 24.
+- npm 11.
+- Angular CLI 22.
 - MySQL 8.
-- Un navegador web actualizado.
+- Navegador web actualizado.
 
 ## Instalación y configuración
 
