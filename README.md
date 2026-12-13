@@ -60,8 +60,6 @@ LabBook-IPVG/
 
 ## Requisitos previos
 
-## Requisitos previos
-
 - Node.js 24.
 - npm 11.
 - Angular CLI 22.
