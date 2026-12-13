@@ -35,6 +35,19 @@ router.post('/', verificarRol('SOLICITANTE'), async (req, res) => {
     });
   }
 
+    const hoy = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Santiago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+
+  if (fecha_devolucion_estimada < hoy) {
+    return res.status(400).json({
+      mensaje: 'La fecha estimada de devolución no puede ser anterior al día actual.'
+    });
+  }
+
   const connection = await pool.getConnection();
 
   try {

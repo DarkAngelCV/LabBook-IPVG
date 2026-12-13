@@ -68,6 +68,25 @@ async function ejecutar() {
   const tokenUno = loginUno.data.token;
   const tokenDos = loginDos.data.token;
 
+    console.log('\n--- PRUEBA DE FECHA PASADA ---');
+
+  const fechaPasada = await request(
+    '/solicitudes',
+    'POST',
+    {
+      equipo_id: equipo.id,
+      motivo: 'Prueba de fecha anterior.',
+      fecha_devolucion_estimada: '2020-01-01'
+    },
+    tokenUno
+  );
+
+  if (fechaPasada.status !== 400) {
+    throw new Error('La validación de fecha pasada falló.');
+  }
+
+  console.log('VALIDACIÓN DE FECHA PASADA CORRECTA.');
+
   const datosSolicitud = {
     equipo_id: equipo.id,
     motivo: 'Necesito utilizar el equipo para una práctica de laboratorio.',
