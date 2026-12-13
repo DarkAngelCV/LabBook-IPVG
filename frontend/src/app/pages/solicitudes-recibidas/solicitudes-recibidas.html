@@ -1,0 +1,98 @@
+<header class="navbar">
+  <h2>LabBook IPVG</h2>
+
+  <div class="usuario">
+    <span>{{ usuario?.nombre }} | {{ usuario?.rol }}</span>
+
+    <a routerLink="/catalogo" class="enlace">
+      Volver al catálogo
+    </a>
+
+    <button (click)="cerrarSesion()">Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="contenido">
+  <h1>Solicitudes recibidas</h1>
+
+  <p>Administra las solicitudes de préstamo de tus equipos.</p>
+
+  @if (mensajeExito) {
+    <p class="exito">{{ mensajeExito }}</p>
+  }
+
+  @if (mensajeError) {
+    <p class="error">{{ mensajeError }}</p>
+  }
+
+  @if (cargando) {
+    <p class="informacion">Cargando solicitudes...</p>
+  }
+  @else if (solicitudes.length === 0) {
+    <section class="vacio">
+      <h2>No tienes solicitudes recibidas</h2>
+      <p>Cuando un estudiante solicite uno de tus equipos, aparecerá aquí.</p>
+    </section>
+  }
+  @else {
+    <section class="solicitudes">
+      @for (solicitud of solicitudes; track solicitud.id) {
+        <article class="tarjeta">
+
+          <div class="encabezado">
+            <span class="codigo">{{ solicitud.codigo_inventario }}</span>
+            <span class="estado" [class]="solicitud.estado.toLowerCase()">
+              {{ solicitud.estado }}
+            </span>
+          </div>
+
+          <h2>{{ solicitud.equipo }}</h2>
+
+          <p>
+            <strong>Solicitante:</strong>
+            {{ solicitud.solicitante }}
+          </p>
+
+          <p>
+            <strong>Correo:</strong>
+            {{ solicitud.correo_solicitante }}
+          </p>
+
+          <p>
+            <strong>Motivo:</strong>
+            {{ solicitud.motivo }}
+          </p>
+
+          <p>
+            <strong>Fecha de solicitud:</strong>
+            {{ solicitud.fecha_solicitud | date:'dd/MM/yyyy' }}
+          </p>
+
+          <p>
+            <strong>Fecha estimada de devolución:</strong>
+            {{ solicitud.fecha_devolucion_estimada | date:'dd/MM/yyyy' }}
+          </p>
+
+          @if (solicitud.estado === 'PENDIENTE') {
+            <div class="acciones">
+              <button
+                class="boton-aprobar"
+                [disabled]="procesando"
+                (click)="aprobar(solicitud.id)">
+                Aprobar solicitud
+              </button>
+
+              <button
+                class="boton-rechazar"
+                [disabled]="procesando"
+                (click)="rechazar(solicitud.id)">
+                Rechazar solicitud
+              </button>
+            </div>
+          }
+
+        </article>
+      }
+    </section>
+  }
+</main>

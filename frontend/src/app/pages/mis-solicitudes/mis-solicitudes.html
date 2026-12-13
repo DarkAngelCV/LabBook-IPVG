@@ -1,0 +1,82 @@
+<header class="navbar">
+  <h2>LabBook IPVG</h2>
+
+  <div class="usuario">
+    <span>{{ usuario?.nombre }} | {{ usuario?.rol }}</span>
+    <button (click)="cerrarSesion()">Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="contenido">
+  <div class="encabezado">
+    <div>
+      <h1>Mis solicitudes</h1>
+      <p>Consulta y administra tus solicitudes de préstamo de equipos.</p>
+    </div>
+
+    <a routerLink="/catalogo" class="boton-volver">
+      Volver al catálogo
+    </a>
+  </div>
+
+  @if (mensajeExito) {
+    <div class="mensaje exito">{{ mensajeExito }}</div>
+  }
+
+  @if (mensajeError) {
+    <div class="mensaje error">{{ mensajeError }}</div>
+  }
+
+  @if (cargando) {
+    <div class="mensaje-carga">Cargando solicitudes...</div>
+  } @else if (solicitudes.length === 0) {
+    <div class="vacio">
+      <h2>No tienes solicitudes</h2>
+      <p>Cuando solicites un equipo, aparecerá aquí.</p>
+      <a routerLink="/catalogo" class="boton-principal">
+        Explorar equipos
+      </a>
+    </div>
+  } @else {
+    <section class="lista-solicitudes">
+      @for (solicitud of solicitudes; track solicitud.id) {
+        <article class="tarjeta">
+          <div class="tarjeta-superior">
+            <div>
+              <span class="codigo">{{ solicitud.codigo_inventario }}</span>
+              <h2>{{ solicitud.equipo }}</h2>
+            </div>
+
+            <span class="estado"
+              [class.pendiente]="solicitud.estado === 'PENDIENTE'"
+              [class.aprobada]="solicitud.estado === 'APROBADA'"
+              [class.rechazada]="solicitud.estado === 'RECHAZADA'"
+              [class.cancelada]="solicitud.estado === 'CANCELADA'">
+              {{ solicitud.estado }}
+            </span>
+          </div>
+
+          <div class="detalles">
+            <p><strong>Motivo:</strong> {{ solicitud.motivo }}</p>
+            <p><strong>Encargado:</strong> {{ solicitud.encargado }}</p>
+            <p>
+              <strong>Fecha estimada de devolución:</strong>
+              {{ solicitud.fecha_devolucion_estimada | date:'dd/MM/yyyy' }}
+            </p>
+          </div>
+
+          @if (solicitud.estado === 'PENDIENTE') {
+            <button
+              class="boton-cancelar"
+              [disabled]="solicitudCancelando === solicitud.id"
+              (click)="cancelarSolicitud(solicitud.id)">
+              {{ solicitudCancelando === solicitud.id
+                ? 'Cancelando...'
+                : 'Cancelar solicitud' }}
+            </button>
+          }
+        </article>
+      }
+    </section>
+  }
+</main>

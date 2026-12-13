@@ -1,0 +1,67 @@
+<header class="navbar">
+  <h2>LabBook IPVG</h2>
+  <a routerLink="/catalogo">Volver al catálogo</a>
+</header>
+
+<main class="contenedor">
+  <section class="formulario">
+    <h1>Registrar equipo</h1>
+    <p>Completa los datos del nuevo equipo de laboratorio.</p>
+
+    <form (ngSubmit)="registrar()">
+      <label for="nombre">Nombre del equipo *</label>
+      <input
+        id="nombre"
+        type="text"
+        name="nombre"
+        [(ngModel)]="nombre"
+        maxlength="120"
+        required
+        placeholder="Ej: Multímetro digital"
+      >
+
+      <label for="descripcion">Descripción</label>
+      <textarea
+        id="descripcion"
+        name="descripcion"
+        [(ngModel)]="descripcion"
+        rows="3"
+        placeholder="Describe las características del equipo"
+      ></textarea>
+
+      <label for="categoria">Categoría *</label>
+      <input
+        id="categoria"
+        type="text"
+        name="categoria"
+        [(ngModel)]="categoria"
+        maxlength="100"
+        required
+        placeholder="Ej: Electrónica"
+      >
+
+      <label for="codigo">Código de inventario *</label>
+      <input
+        id="codigo"
+        type="text"
+        name="codigo_inventario"
+        [(ngModel)]="codigo_inventario"
+        maxlength="50"
+        required
+        placeholder="Ej: LAB-MUL-002"
+      >
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+
+      @if (mensajeExito) {
+        <p class="exito">{{ mensajeExito }}</p>
+      }
+
+      <button type="submit" [disabled]="cargando">
+        {{ cargando ? 'Registrando...' : 'Registrar equipo' }}
+      </button>
+    </form>
+  </section>
+</main>

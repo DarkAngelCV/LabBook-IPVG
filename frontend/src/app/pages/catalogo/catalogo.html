@@ -1,0 +1,116 @@
+<header class="navbar">
+  <h2>LabBook IPVG</h2>
+
+  <div class="usuario">
+  <span>{{ usuario?.nombre }} | {{ usuario?.rol }}</span>
+
+  @if (usuario?.rol === 'SOLICITANTE') {
+    <a routerLink="/mis-solicitudes" class="enlace-solicitudes">
+      Mis solicitudes
+    </a>
+  }
+
+  @if (usuario?.rol === 'ENCARGADO' || usuario?.rol === 'ADMINISTRADOR') {
+  <a routerLink="/solicitudes-recibidas" class="enlace-solicitudes">
+    Solicitudes recibidas
+  </a>
+}
+
+@if (usuario?.rol === 'ENCARGADO' || usuario?.rol === 'ADMINISTRADOR') {
+  <a routerLink="/gestion-prestamos" class="enlace-solicitudes">
+    Gestión de préstamos
+  </a>
+}
+
+  <button (click)="cerrarSesion()">Cerrar sesión</button>
+</div>
+</header>
+
+<main class="contenido">
+  <h1>Catálogo de equipos</h1>
+  <p>Consulta los equipos disponibles en los laboratorios.</p>
+
+  @if (usuario?.rol === 'ENCARGADO' || usuario?.rol === 'ADMINISTRADOR') {
+    <a class="boton-registrar" routerLink="/registro-equipo">
+      + Registrar equipo
+    </a>
+  }
+
+  @if (mensajeSolicitud) {
+    <p class="exito">{{ mensajeSolicitud }}</p>
+  }
+
+  @if (cargando) {
+    <p>Cargando equipos...</p>
+  } @else if (mensajeError) {
+    <p class="error">{{ mensajeError }}</p>
+    <button (click)="cargarEquipos()">Reintentar</button>
+  } @else if (equipos.length === 0) {
+    <p>No hay equipos registrados.</p>
+  } @else {
+    <section class="equipos">
+      @for (equipo of equipos; track equipo.id) {
+        <article class="tarjeta">
+          <h2>{{ equipo.nombre }}</h2>
+          <p>{{ equipo.descripcion || 'Sin descripción' }}</p>
+          <p><strong>Categoría:</strong> {{ equipo.categoria }}</p>
+          <p><strong>Código:</strong> {{ equipo.codigo_inventario }}</p>
+          <p><strong>Encargado:</strong> {{ equipo.encargado }}</p>
+          <span class="estado">{{ equipo.estado }}</span>
+
+          @if (
+            usuario?.rol === 'SOLICITANTE' &&
+            equipo.estado === 'DISPONIBLE'
+          ) {
+            <button
+              class="boton-solicitar"
+              (click)="mostrarFormulario(equipo.id)">
+              Solicitar préstamo
+            </button>
+          }
+
+          @if (equipoSeleccionado === equipo.id) {
+            <div class="formulario-solicitud">
+              <h3>Solicitar {{ equipo.nombre }}</h3>
+
+              <label for="motivo-{{ equipo.id }}">Motivo de la solicitud</label>
+              <textarea
+                id="motivo-{{ equipo.id }}"
+                [(ngModel)]="motivoSolicitud"
+                rows="3"
+                placeholder="Explica para qué necesitas el equipo">
+              </textarea>
+
+              <label for="fecha-{{ equipo.id }}">
+                Fecha estimada de devolución
+              </label>
+              <input
+                id="fecha-{{ equipo.id }}"
+                type="date"
+                [min]="fechaMinima"
+                [(ngModel)]="fechaDevolucion">
+
+              @if (errorSolicitud) {
+                <p class="error">{{ errorSolicitud }}</p>
+              }
+
+              <button
+                class="boton-solicitar"
+                [disabled]="enviandoSolicitud"
+                (click)="solicitarEquipo(equipo.id)">
+                {{ enviandoSolicitud ? 'Enviando...' : 'Enviar solicitud' }}
+              </button>
+
+              <button
+                class="boton-cancelar"
+                [disabled]="enviandoSolicitud"
+                (click)="cancelarFormulario()">
+                Cancelar
+              </button>
+            </div>
+          }
+        </article>
+      }
+    </section>
+  }
+</main>

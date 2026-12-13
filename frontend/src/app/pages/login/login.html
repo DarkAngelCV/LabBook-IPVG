@@ -1,0 +1,46 @@
+<div class="auth-page">
+  <section class="auth-card">
+    <div class="brand">
+      <span class="brand-icon">L</span>
+      <h1>LabBook IPVG</h1>
+    </div>
+
+    <h2>Iniciar sesión</h2>
+    <p class="subtitle">Ingresa a tu cuenta para gestionar los préstamos de laboratorio.</p>
+
+    @if (mensajeError) {
+      <div class="error-message">{{ mensajeError }}</div>
+    }
+
+    <form (ngSubmit)="iniciarSesion()">
+      <label for="correo">Correo electrónico</label>
+      <input
+        id="correo"
+        type="email"
+        name="correo"
+        [(ngModel)]="correo"
+        placeholder="nombre@ipvg.cl"
+        required
+      />
+
+      <label for="password">Contraseña</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Ingresa tu contraseña"
+        required
+      />
+
+      <button type="submit" [disabled]="cargando">
+        {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+    </form>
+
+    <p class="switch-link">
+      ¿No tienes una cuenta?
+      <a routerLink="/registro">Regístrate aquí</a>
+    </p>
+  </section>
+</div>

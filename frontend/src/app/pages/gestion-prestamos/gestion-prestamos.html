@@ -1,0 +1,110 @@
+<header class="navbar">
+  <h2>LabBook IPVG</h2>
+
+  <div class="usuario">
+    <span>{{ usuario?.nombre }} | {{ usuario?.rol }}</span>
+
+    <a routerLink="/catalogo" class="enlace">
+      Volver al catálogo
+    </a>
+
+    <button (click)="cerrarSesion()">Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="contenido">
+
+  <h1>Gestión de préstamos</h1>
+
+  <p>Administra los retiros y devoluciones de los equipos del laboratorio.</p>
+
+  @if (mensajeExito) {
+    <p class="exito">{{ mensajeExito }}</p>
+  }
+
+  @if (mensajeError) {
+    <p class="error">{{ mensajeError }}</p>
+  }
+
+  @if (cargando) {
+    <p class="informacion">Cargando préstamos...</p>
+  }
+  @else if (prestamos.length === 0) {
+    <section class="vacio">
+      <h2>No hay préstamos registrados</h2>
+      <p>Cuando apruebes una solicitud, aparecerá aquí.</p>
+    </section>
+  }
+  @else {
+
+    <section class="prestamos">
+
+      @for (prestamo of prestamos; track prestamo.id) {
+
+        <article class="tarjeta">
+
+          <div class="encabezado">
+            <span class="codigo">
+              Préstamo #{{ prestamo.id }}
+            </span>
+
+            <span
+              class="estado"
+              [class]="prestamo.estado.toLowerCase()">
+              {{ prestamo.estado.replace('_', ' ') }}
+            </span>
+          </div>
+
+          <h2>{{ prestamo.equipo }}</h2>
+
+          <p>
+            <strong>Código de inventario:</strong>
+            {{ prestamo.codigo_inventario }}
+          </p>
+
+          <p>
+            <strong>Solicitante:</strong>
+            {{ prestamo.solicitante }}
+          </p>
+
+          @if (prestamo.fecha_retiro) {
+            <p>
+              <strong>Fecha de retiro:</strong>
+              {{ prestamo.fecha_retiro | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+          }
+
+          @if (prestamo.fecha_devolucion_real) {
+            <p>
+              <strong>Fecha de devolución:</strong>
+              {{ prestamo.fecha_devolucion_real | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+          }
+
+          @if (prestamo.estado === 'PENDIENTE_RETIRO') {
+            <button
+              class="boton-retirar"
+              [disabled]="procesando"
+              (click)="confirmarRetiro(prestamo.id)">
+              Confirmar retiro
+            </button>
+          }
+
+          @if (prestamo.estado === 'EN_CURSO') {
+            <button
+              class="boton-devolver"
+              [disabled]="procesando"
+              (click)="registrarDevolucion(prestamo.id)">
+              Registrar devolución
+            </button>
+          }
+
+        </article>
+
+      }
+
+    </section>
+
+  }
+
+</main>
